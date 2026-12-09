@@ -25,6 +25,9 @@ import os
 
 LINE = "Stir one spoonful of kimchi and its fiery brine into the steaming broth — sour, spicy, crunchy — and the flat salty packet turns into a tangy, restaurant-grade bowl."
 
+# Gate is 1-180 chars; fail loudly instead of submitting a too-long line.
+assert 1 <= len(LINE) <= 180, f"entry is {len(LINE)} chars, gate is 1-180"
+
 
 def main() -> None:
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
